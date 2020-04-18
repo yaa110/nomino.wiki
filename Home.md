@@ -17,6 +17,7 @@ Tool | Language | Time (ms) | User (ms) | System (ms)
 [brename](https://github.com/shenwei356/brename) | Go | 19.1 | 8.2 | 12.6
 [rnm](https://github.com/neurobin/rnm) | C++ | 37.8 | 24.9 | 12.6
 [rename](https://metacpan.org/pod/rename) | Perl | 44.4 | 36.4 | 7.8
+[node-rename-cli](https://github.com/jhotmann/node-rename-cli) | Javascript | 274.2 | 329.2 | 30.0
 
 _lower value is better_
 
@@ -64,4 +65,13 @@ Benchmark #1: rnm -q -rs "/.*E(\d+).*$/\1.mkv/" *.mkv
 Benchmark #1: perl-rename "s/.*E(\d+).*$/\$1.mkv/" *.mkv
   Time (mean ± σ):      44.4 ms ±   1.0 ms    [User: 36.4 ms, System: 7.8 ms]
   Range (min … max):    43.3 ms …  46.8 ms    10 runs
+```
+
+- **node-rename-cli**
+
+```bash
+➜  hyperfine -p "prepare-script.sh" 'rname -n -f -r ".*E(?<episode>\d+).*" *.mkv "{{episode}}.mkv"'
+Benchmark #1: rname -n -f -r ".*E(?<episode>\d+).*" *.mkv "{{episode}}.mkv"
+  Time (mean ± σ):     274.2 ms ±   9.9 ms    [User: 329.2 ms, System: 30.0 ms]
+  Range (min … max):   262.0 ms … 297.8 ms    10 runs
 ```

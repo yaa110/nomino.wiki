@@ -13,6 +13,7 @@ Tool | Language | Time (ms) | User (ms) | System (ms)
 --- | --- | --- | --- | ---
 [nomino](https://github.com/yaa110/nomino) | Rust | **7.3** | **3.1** | **4.4**
 [brename](https://github.com/shenwei356/brename) | Go | 19.1 | 8.2 | 12.6
+[rnm](https://github.com/neurobin/rnm) | C++ | 37.8 | 24.9 | 12.6
 
 _lower value is better_
 
@@ -42,4 +43,13 @@ Benchmark #1: nomino -r ".*E(\d+).*" "{}.mkv"
 Benchmark #1: ./brename -p ".*E(\d+).*" -r \$1.mkv -q
   Time (mean ± σ):      19.1 ms ±   0.6 ms    [User: 8.2 ms, System: 12.6 ms]
   Range (min … max):    18.0 ms …  19.9 ms    10 runs
+```
+
+- **rnm**
+
+```bash
+➜  hyperfine -p "prepare-script.sh" 'rnm -q -rs "/.*E(\d+).*$/\1.mkv/" *.mkv'
+Benchmark #1: rnm -q -rs "/.*E(\d+).*$/\1.mkv/" *.mkv
+  Time (mean ± σ):      37.8 ms ±   1.6 ms    [User: 24.9 ms, System: 12.6 ms]
+  Range (min … max):    36.0 ms …  41.7 ms    10 runs
 ```

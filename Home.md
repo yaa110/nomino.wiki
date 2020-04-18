@@ -14,6 +14,7 @@ Tool | Language | Time (ms) | User (ms) | System (ms)
 [nomino](https://github.com/yaa110/nomino) | Rust | **7.3** | **3.1** | **4.4**
 [brename](https://github.com/shenwei356/brename) | Go | 19.1 | 8.2 | 12.6
 [rnm](https://github.com/neurobin/rnm) | C++ | 37.8 | 24.9 | 12.6
+[rename](https://metacpan.org/pod/rename) | Perl | 44.4 | 36.4 | 7.8
 
 _lower value is better_
 
@@ -52,4 +53,13 @@ Benchmark #1: ./brename -p ".*E(\d+).*" -r \$1.mkv -q
 Benchmark #1: rnm -q -rs "/.*E(\d+).*$/\1.mkv/" *.mkv
   Time (mean ± σ):      37.8 ms ±   1.6 ms    [User: 24.9 ms, System: 12.6 ms]
   Range (min … max):    36.0 ms …  41.7 ms    10 runs
+```
+
+- **rename**
+
+```bash
+➜  hyperfine -p "prepare-script.sh" 'rename "s/.*E(\d+).*$/\$1.mkv/" *.mkv'
+Benchmark #1: perl-rename "s/.*E(\d+).*$/\$1.mkv/" *.mkv
+  Time (mean ± σ):      44.4 ms ±   1.0 ms    [User: 36.4 ms, System: 7.8 ms]
+  Range (min … max):    43.3 ms …  46.8 ms    10 runs
 ```

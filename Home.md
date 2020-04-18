@@ -14,9 +14,9 @@ Batch renaming of 1000 files from `Nomino (2020) S5.E$e.1080p.mkv` to `$e.mkv`.
 Tool | Language | Time (ms) | User (ms) | System (ms)
 --- | --- | --- | --- | ---
 [nomino](https://github.com/yaa110/nomino) | Rust | **7.3** | **3.1** | **4.4**
-[rnr](https://github.com/ChuckDaniels87/rnr) | Rust | 14.7 | 8.7 | 5.8
 [brename](https://github.com/shenwei356/brename) | Go | 19.1 | 8.2 | 12.6
 [rnm](https://github.com/neurobin/rnm) | C++ | 37.8 | 24.9 | 12.6
+[rnr](https://github.com/ChuckDaniels87/rnr) | Rust | 35.9 | 14.6 | 21.0
 [rename](https://metacpan.org/pod/rename) | Perl | 44.4 | 36.4 | 7.8
 [node-rename-cli](https://github.com/jhotmann/node-rename-cli) | Javascript | 274.2 | 329.2 | 30.0
 
@@ -41,15 +41,6 @@ Benchmark #1: nomino -r ".*E(\d+).*" "{}.mkv"
   Range (min … max):     6.7 ms …   8.4 ms    10 runs
 ```
 
-- **rnr**
-
-```bash
-➜  hyperfine -p "prepare-script.sh" 'rnr -sf ".*E(\d+).*" "\$1.mkv" *.mkv'                    
-Benchmark #1: rnr -sf ".*E(\d+).*" "\$1.mkv" *.mkv
-  Time (mean ± σ):      14.7 ms ±   1.2 ms    [User: 8.7 ms, System: 5.8 ms]
-  Range (min … max):    14.0 ms …  18.0 ms    10 runs
-```
-
 - **brename**
 
 ```bash
@@ -66,6 +57,15 @@ Benchmark #1: ./brename -p ".*E(\d+).*" -r \$1.mkv -q
 Benchmark #1: rnm -q -rs "/.*E(\d+).*$/\1.mkv/" *.mkv
   Time (mean ± σ):      37.8 ms ±   1.6 ms    [User: 24.9 ms, System: 12.6 ms]
   Range (min … max):    36.0 ms …  41.7 ms    10 runs
+```
+
+- **rnr**
+
+```bash
+➜  hyperfine -p "prepare-script.sh" 'rnr -sf ".*E(\d+).*" "\$1.mkv" *.mkv'                    
+Benchmark #1: rnr -sf ".*E(\d+).*" "\$1.mkv" *.mkv
+  Time (mean ± σ):      35.9 ms ±   1.3 ms    [User: 14.6 ms, System: 21.0 ms]
+  Range (min … max):    34.1 ms …  38.0 ms    10 runs
 ```
 
 - **rename**

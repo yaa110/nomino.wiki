@@ -1,5 +1,7 @@
 ## Benchmark
 
+Batch renaming of 1000 mkv files from `Nomino (2020) S5.E$e.1080p.mkv` to `$e.mkv`.
+
 ### Environment
 - **Os**: Linux 5.6.4 x86_64
 - **Memory**: 12 GiB

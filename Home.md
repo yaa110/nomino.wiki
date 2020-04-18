@@ -1,7 +1,7 @@
 ## Benchmark
 
 ### Environment
-- **Os**: Linux 5.6.4 x86_64 GNU/Linux
+- **Os**: Linux 5.6.4 x86_64
 - **Memory**: 12 GiB
 - **CPU**: Intel® Core™ i7-4500U CPU @ 1.80GHz × 4 
 - **Disk**: Samsung SSD EVO-850

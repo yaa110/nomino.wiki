@@ -44,8 +44,8 @@ Benchmark #1: nomino -r ".*E(\d+).*" "{}.mkv"
 - **rnr**
 
 ```bash
-➜  hyperfine -p "prepare-script.sh" 'rnr -n ".*E(\d+).*" "\$1.mkv" *.mkv'                    
-Benchmark #1: rnr -n ".*E(\d+).*" "\$1.mkv" *.mkv
+➜  hyperfine -p "prepare-script.sh" 'rnr -sf ".*E(\d+).*" "\$1.mkv" *.mkv'                    
+Benchmark #1: rnr -sf ".*E(\d+).*" "\$1.mkv" *.mkv
   Time (mean ± σ):      14.7 ms ±   1.2 ms    [User: 8.7 ms, System: 5.8 ms]
   Range (min … max):    14.0 ms …  18.0 ms    10 runs
 ```

@@ -104,3 +104,34 @@ Note that `-p` flag is used to print the table and `-e` flag is used to preserve
 | a.mkv     | Nomino (2020) S1.E5.1080p.mkv |
 +-----------+-------------------------------+
 ```
+
+## Sub-directories
+
+Consider the following tree:
+
+```bash
+➜  tree
+.
+├── s1
+│   ├── Nomino (2020) S5.E1.1080p.mkv
+│   ├── Nomino (2020) S5.E2.1080p.mkv
+│   ├── Nomino (2020) S5.E3.1080p.mkv
+│   └── Nomino (2020) S5.E4.1080p.mkv
+└── s2
+    ├── Nomino (2020) S5.E1.1080p.mkv
+    ├── Nomino (2020) S5.E2.1080p.mkv
+    └── Nomino (2020) S5.E3.1080p.mkv
+
+➜  nomino -r "s(\d+)/.*E(\d+).*" -kp "Season {:2}/Episode {:2}.mkv"
++----------------------------------+--------------------------+
+| Input                            | Output                   |
++----------------------------------+--------------------------+
+| s1/Nomino (2020) S5.E1.1080p.mkv | Season 01/Episode 01.mkv |
+| s1/Nomino (2020) S5.E2.1080p.mkv | Season 01/Episode 02.mkv |
+| s1/Nomino (2020) S5.E3.1080p.mkv | Season 01/Episode 03.mkv |
+| s2/Nomino (2020) S5.E1.1080p.mkv | Season 02/Episode 01.mkv |
+| s2/Nomino (2020) S5.E2.1080p.mkv | Season 02/Episode 02.mkv |
+| s2/Nomino (2020) S5.E3.1080p.mkv | Season 02/Episode 03.mkv |
+| s2/Nomino (2020) S5.E4.1080p.mkv | Season 02/Episode 04.mkv |
++----------------------------------+--------------------------+
+```

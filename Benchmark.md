@@ -1,5 +1,3 @@
-## Benchmark
-
 Batch renaming of 1000 files from `Nomino (2020) S5.E$e.1080p.mkv` to `$e.mkv`.
 
 ### Environment

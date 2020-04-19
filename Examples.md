@@ -122,7 +122,7 @@ Consider the following tree:
     ├── Nomino (2020) S5.E2.1080p.mkv
     └── Nomino (2020) S5.E3.1080p.mkv
 
-➜  nomino -r "s(\d+)/.*E(\d+).*" -kp "Season {:2}/Episode {:2}.mkv"
+➜  nomino -kpr "s(\d+)/.*E(\d+).*" "Season {:2}/Episode {:2}.mkv"
 +----------------------------------+--------------------------+
 | Input                            | Output                   |
 +----------------------------------+--------------------------+

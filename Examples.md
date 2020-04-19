@@ -121,7 +121,11 @@ Consider the following tree:
     ├── Nomino (2020) S5.E1.1080p.mkv
     ├── Nomino (2020) S5.E2.1080p.mkv
     └── Nomino (2020) S5.E3.1080p.mkv
+```
 
+- Read files from sub-directories, then create new sub-directories using `-k` flag, and rename files:
+
+```
 ➜  nomino -kpr "s(\d+)/.*E(\d+).*" "Season {:2}/Episode {:2}.mkv"
 +----------------------------------+--------------------------+
 | Input                            | Output                   |

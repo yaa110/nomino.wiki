@@ -130,12 +130,12 @@ Consider the following tree:
 +----------------------------------+--------------------------+
 | Input                            | Output                   |
 +----------------------------------+--------------------------+
-| s1/Nomino (2020) S5.E1.1080p.mkv | Season 01/Episode 01.mkv |
-| s1/Nomino (2020) S5.E2.1080p.mkv | Season 01/Episode 02.mkv |
-| s1/Nomino (2020) S5.E3.1080p.mkv | Season 01/Episode 03.mkv |
-| s2/Nomino (2020) S5.E1.1080p.mkv | Season 02/Episode 01.mkv |
-| s2/Nomino (2020) S5.E2.1080p.mkv | Season 02/Episode 02.mkv |
-| s2/Nomino (2020) S5.E3.1080p.mkv | Season 02/Episode 03.mkv |
-| s2/Nomino (2020) S5.E4.1080p.mkv | Season 02/Episode 04.mkv |
+| s1/Nomino (2020) S1.E1.1080p.mkv | Season 01/Episode 01.mkv |
+| s1/Nomino (2020) S1.E2.1080p.mkv | Season 01/Episode 02.mkv |
+| s1/Nomino (2020) S1.E3.1080p.mkv | Season 01/Episode 03.mkv |
+| s2/Nomino (2020) S2.E1.1080p.mkv | Season 02/Episode 01.mkv |
+| s2/Nomino (2020) S2.E2.1080p.mkv | Season 02/Episode 02.mkv |
+| s2/Nomino (2020) S2.E3.1080p.mkv | Season 02/Episode 03.mkv |
+| s2/Nomino (2020) S2.E4.1080p.mkv | Season 02/Episode 04.mkv |
 +----------------------------------+--------------------------+
 ```

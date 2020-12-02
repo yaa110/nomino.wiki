@@ -113,14 +113,14 @@ Consider the following tree:
 ➜  tree
 .
 ├── s1
-│   ├── Nomino (2020) S5.E1.1080p.mkv
-│   ├── Nomino (2020) S5.E2.1080p.mkv
-│   ├── Nomino (2020) S5.E3.1080p.mkv
-│   └── Nomino (2020) S5.E4.1080p.mkv
+│   ├── Nomino (2020) S1.E1.1080p.mkv
+│   ├── Nomino (2020) S1.E2.1080p.mkv
+│   └── Nomino (2020) S1.E3.1080p.mkv
 └── s2
-    ├── Nomino (2020) S5.E1.1080p.mkv
-    ├── Nomino (2020) S5.E2.1080p.mkv
-    └── Nomino (2020) S5.E3.1080p.mkv
+    ├── Nomino (2020) S2.E1.1080p.mkv
+    ├── Nomino (2020) S2.E2.1080p.mkv
+    ├── Nomino (2020) S2.E3.1080p.mkv
+    └── Nomino (2020) S2.E4.1080p.mkv
 ```
 
 - Read files from sub-directories, then create new sub-directories using `-k` flag, and rename files:

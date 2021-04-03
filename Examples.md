@@ -123,10 +123,24 @@ Consider the following tree:
     └── Nomino (2020) S2.E4.1080p.mkv
 ```
 
-- Read files from sub-directories, then create new sub-directories using `-k` flag, and rename files:
+- Read files from sub-directories, then create new sub-directories using `-k` flag, and rename files. Note that the sub-directory depth is inferred using the number of filename separators (i.e. `/` in Unix and `\` in Windows) in `regex` pattern which could be overwritten using `--depth` argument.
 
-```
+```bash
 ➜  nomino -kpr "s(\d+)/.*E(\d+).*" "Season {:2}/Episode {:2}.mkv"
++----------------------------------+--------------------------+
+| Input                            | Output                   |
++----------------------------------+--------------------------+
+| s1/Nomino (2020) S1.E1.1080p.mkv | Season 01/Episode 01.mkv |
+| s1/Nomino (2020) S1.E2.1080p.mkv | Season 01/Episode 02.mkv |
+| s1/Nomino (2020) S1.E3.1080p.mkv | Season 01/Episode 03.mkv |
+| s2/Nomino (2020) S2.E1.1080p.mkv | Season 02/Episode 01.mkv |
+| s2/Nomino (2020) S2.E2.1080p.mkv | Season 02/Episode 02.mkv |
+| s2/Nomino (2020) S2.E3.1080p.mkv | Season 02/Episode 03.mkv |
+| s2/Nomino (2020) S2.E4.1080p.mkv | Season 02/Episode 04.mkv |
++----------------------------------+--------------------------+
+```
+```bash
+➜  nomino --depth 2 -kpr "s(\d+)/.*E(\d+).*" "Season {:2}/Episode {:2}.mkv"
 +----------------------------------+--------------------------+
 | Input                            | Output                   |
 +----------------------------------+--------------------------+

@@ -11,10 +11,10 @@ Nomino (2020) S1.E5.1080p.mkv
 
 Note that `-p` flag is used to print the table and `-e` flag is used to preserve the extension of input.
 
-- Rename files using `regex` option:
+- Rename files using `regex` option (`-r` is optional and can be omitted):
 
 ```bash
-➜  nomino -pr ".* S(\d+).E(\d+).*.(mkv)" "S{:2}E{:2}.{}"
+➜  nomino -p ".* S(\d+).E(\d+).*.(mkv)" "S{:2}E{:2}.{}"
 +-------------------------------+------------+
 | Input                         | Output     |
 +-------------------------------+------------+

@@ -26,6 +26,19 @@ Note that `-p` flag is used to print the table and `-e` flag is used to preserve
 +-------------------------------+------------+
 ```
 
+```bash
+➜  nomino -pr ".* S(\d+).E(\d+).*.(mkv)" "S{:2}E{:2}.{}"
++-------------------------------+------------+
+| Input                         | Output     |
++-------------------------------+------------+
+| Nomino (2020) S1.E1.1080p.mkv | S01E01.mkv |
+| Nomino (2020) S1.E2.1080p.mkv | S01E02.mkv |
+| Nomino (2020) S1.E3.1080p.mkv | S01E03.mkv |
+| Nomino (2020) S1.E4.1080p.mkv | S01E04.mkv |
+| Nomino (2020) S1.E5.1080p.mkv | S01E05.mkv |
++-------------------------------+------------+
+```
+
 - Rename files using `sort` option:
 
 ```bash

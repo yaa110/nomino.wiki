@@ -79,7 +79,9 @@ Note that `-p` flag is used to print the table and `-e` flag is used to preserve
 +-------------------------------+----------+
 ```
 
-- Undo renaming files: rename files by creating a map file using `-g` option, then use that map file to undo renaming:
+## Undo renaming files
+
+rename files by creating a map file using `-g` option, then use that map file to undo renaming:
 
 ```bash
 ➜  nomino -g undo.json -pr ".*.(mkv)" "a.{}"

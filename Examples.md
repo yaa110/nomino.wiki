@@ -27,7 +27,7 @@ Note that `-p` flag is used to print the table and `-e` flag is used to preserve
 ```
 
 ```bash
-➜  nomino -pr ".* S(\d+).E(\d+).*.(mkv)" "S{:2}E{:2}.{}"
+➜  nomino -p -r ".* S(\d+).E(\d+).*.(mkv)" "S{:2}E{:2}.{}"
 +-------------------------------+------------+
 | Input                         | Output     |
 +-------------------------------+------------+

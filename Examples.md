@@ -92,7 +92,7 @@ Nomino (2020) S1.E5.1080p.mkv
 
 ## Undo renaming files
 
-rename files by creating a map file using `-g` option, then use that map file to undo renaming:
+rename files by creating a map file using `-g` option, then use that map file to undo renaming (`-E` disables preservation of the output extension, so it should be added manually):
 
 ```bash
 ➜  nomino -E -g undo.json -r ".*.(mkv)" "a.{}"

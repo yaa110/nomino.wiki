@@ -12,7 +12,7 @@ Nomino (2020) S1.E5.1080p.mkv
 - Rename files using `regex` option (`-r` is optional and can be omitted):
 
 ```bash
-➜  nomino ".* S(\d+).E(\d+).*.(mkv)" "S{:2}E{:2}.{}"
+➜  nomino ".* S(\d+).E(\d+).*" "S{:2}E{:2}"
 +-------------------------------+------------+
 | Input                         | Output     |
 +-------------------------------+------------+
@@ -25,7 +25,7 @@ Nomino (2020) S1.E5.1080p.mkv
 ```
 
 ```bash
-➜  nomino ".* S(\d+).E(\d+).*.(mkv)" "S{:2}E{:2}.{}"
+➜  nomino ".* S(\d+).E(\d+).*" "S{:2}E{:2}"
 +-------------------------------+------------+
 | Input                         | Output     |
 +-------------------------------+------------+
@@ -95,7 +95,7 @@ Nomino (2020) S1.E5.1080p.mkv
 rename files by creating a map file using `-g` option, then use that map file to undo renaming:
 
 ```bash
-➜  nomino -g undo.json -r ".*.(mkv)" "a.{}"
+➜  nomino -E -g undo.json -r ".*.(mkv)" "a.{}"
 +-------------------------------+-----------+
 | Input                         | Output    |
 +-------------------------------+-----------+
@@ -139,7 +139,7 @@ Consider the following tree:
 - Read files from sub-directories, then create new sub-directories using `-k` flag, and rename files. Note that the sub-directory depth is inferred using the number of filename separators (i.e. `/` in Unix and `\` in Windows) in `regex` pattern which could be overwritten using `--depth` argument.
 
 ```bash
-➜  nomino -k "s(\d+)/.*E(\d+).*" "Season {:2}/Episode {:2}.mkv"
+➜  nomino -E -k "s(\d+)/.*E(\d+).*" "Season {:2}/Episode {:2}.mkv"
 +----------------------------------+--------------------------+
 | Input                            | Output                   |
 +----------------------------------+--------------------------+

@@ -136,7 +136,7 @@ Consider the following tree:
     └── Nomino (2020) S2.E4.1080p.mkv
 ```
 
-- Read files from sub-directories, then create new sub-directories using `-k` flag, and rename files. Note that the sub-directory depth is inferred using the number of filename separators (i.e. `/` in Unix and `\` in Windows) in `regex` pattern which could be overwritten using `--depth` argument.
+- Read files from sub-directories, then create new sub-directories using `-k` flag, and rename files. Note that the sub-directory depth is inferred using the number of filename separators (i.e. `/` in Unix and `\` in Windows) in `regex` pattern which could be overwritten using `--depth` argument. `-E` disables preservation of the output extension, so it should be added manually.
 
 ```bash
 ➜  nomino -E -k "s(\d+)/.*E(\d+).*" "Season {:2}/Episode {:2}.mkv"
@@ -153,7 +153,7 @@ Consider the following tree:
 +----------------------------------+--------------------------+
 ```
 ```bash
-➜  nomino --depth 2 -k "s(\d+)/.*E(\d+).*" "Season {:2}/Episode {:2}.mkv"
+➜  nomino -E --depth 2 -k "s(\d+)/.*E(\d+).*" "Season {:2}/Episode {:2}.mkv"
 +----------------------------------+--------------------------+
 | Input                            | Output                   |
 +----------------------------------+--------------------------+

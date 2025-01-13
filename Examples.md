@@ -9,12 +9,10 @@ Nomino (2020) S1.E4.1080p.mkv
 Nomino (2020) S1.E5.1080p.mkv
 ```
 
-Note that `-p` flag is used to print the table and `-e` flag is used to preserve the extension of input.
-
 - Rename files using `regex` option (`-r` is optional and can be omitted):
 
 ```bash
-➜  nomino -p ".* S(\d+).E(\d+).*.(mkv)" "S{:2}E{:2}.{}"
+➜  nomino ".* S(\d+).E(\d+).*.(mkv)" "S{:2}E{:2}.{}"
 +-------------------------------+------------+
 | Input                         | Output     |
 +-------------------------------+------------+
@@ -27,7 +25,7 @@ Note that `-p` flag is used to print the table and `-e` flag is used to preserve
 ```
 
 ```bash
-➜  nomino -p -r ".* S(\d+).E(\d+).*.(mkv)" "S{:2}E{:2}.{}"
+➜  nomino ".* S(\d+).E(\d+).*.(mkv)" "S{:2}E{:2}.{}"
 +-------------------------------+------------+
 | Input                         | Output     |
 +-------------------------------+------------+
@@ -42,7 +40,7 @@ Note that `-p` flag is used to print the table and `-e` flag is used to preserve
 - Rename files using `sort` option:
 
 ```bash
-➜  nomino -pes asc "{:3}"
+➜  nomino -s asc "{:3}"
 +-------------------------------+---------+
 | Input                         | Output  |
 +-------------------------------+---------+
@@ -55,7 +53,7 @@ Note that `-p` flag is used to print the table and `-e` flag is used to preserve
 ```
 
 ```bash
-➜  nomino -pes desc "{:3}"
+➜  nomino -s desc "{:3}"
 +-------------------------------+----------+
 | Input                         | Output   |
 +-------------------------------+----------+
@@ -80,7 +78,7 @@ Note that `-p` flag is used to print the table and `-e` flag is used to preserve
 ```
 
 ```bash
-➜  nomino -pm map.json
+➜  nomino -m map.json
 +-------------------------------+----------+
 | Input                         | Output   |
 +-------------------------------+----------+
@@ -97,7 +95,7 @@ Note that `-p` flag is used to print the table and `-e` flag is used to preserve
 rename files by creating a map file using `-g` option, then use that map file to undo renaming:
 
 ```bash
-➜  nomino -g undo.json -pr ".*.(mkv)" "a.{}"
+➜  nomino -g undo.json -r ".*.(mkv)" "a.{}"
 +-------------------------------+-----------+
 | Input                         | Output    |
 +-------------------------------+-----------+
@@ -108,7 +106,7 @@ rename files by creating a map file using `-g` option, then use that map file to
 | Nomino (2020) S1.E5.1080p.mkv | a.mkv     |
 +-------------------------------+-----------+
 
-➜  nomino -pm undo.json
+➜  nomino -m undo.json
 +-----------+-------------------------------+
 | Input     | Output                        |
 +-----------+-------------------------------+
@@ -141,7 +139,7 @@ Consider the following tree:
 - Read files from sub-directories, then create new sub-directories using `-k` flag, and rename files. Note that the sub-directory depth is inferred using the number of filename separators (i.e. `/` in Unix and `\` in Windows) in `regex` pattern which could be overwritten using `--depth` argument.
 
 ```bash
-➜  nomino -kp "s(\d+)/.*E(\d+).*" "Season {:2}/Episode {:2}.mkv"
+➜  nomino -k "s(\d+)/.*E(\d+).*" "Season {:2}/Episode {:2}.mkv"
 +----------------------------------+--------------------------+
 | Input                            | Output                   |
 +----------------------------------+--------------------------+
@@ -155,7 +153,7 @@ Consider the following tree:
 +----------------------------------+--------------------------+
 ```
 ```bash
-➜  nomino --depth 2 -kp "s(\d+)/.*E(\d+).*" "Season {:2}/Episode {:2}.mkv"
+➜  nomino --depth 2 -k "s(\d+)/.*E(\d+).*" "Season {:2}/Episode {:2}.mkv"
 +----------------------------------+--------------------------+
 | Input                            | Output                   |
 +----------------------------------+--------------------------+

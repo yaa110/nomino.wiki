@@ -52,6 +52,8 @@ Nomino (2020) S1.E5.1080p.mkv
 +-------------------------------+------------+
 ```
 
+`?<season>` and `?<episode>` are named capture groups. `S{season:2}E{episode:2}` is equivalent to `S{:2}E{:2}` or `S{1:2}E{2:2}`.
+
 - Rename files using `sort` option:
 
 ```bash
